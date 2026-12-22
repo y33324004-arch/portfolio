@@ -1,0 +1,620 @@
+
+/* =========================================
+   TODO 1: CSS Custom Properties
+========================================= */
+
+:root {
+    --primary: #4caf50;
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --text: #e0e0e0;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+
+    /* Blue Tech Theme */
+    --blue: #168bff;
+    --light-blue: #65c3ff;
+    --border-color: rgba(22, 139, 255, 0.25);
+}
+
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+
+/* Background Glow Effects */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--blue);
+    filter: blur(150px);
+    opacity: 0.12;
+    z-index: -1;
+}
+
+body::before {
+    top: 10%;
+    left: -150px;
+}
+
+body::after {
+    bottom: 5%;
+    right: -150px;
+}
+
+
+/* =========================================
+   TODO 2: Navigation Bar
+========================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(15, 15, 26, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--light-blue);
+}
+
+/* Animated Underline */
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -7px;
+    left: 0;
+    background-color: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* =========================================
+   TODO 3: Hero Section
+========================================= */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 10%;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.intro {
+    color: var(--light-blue);
+    font-size: 20px;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    margin: 10px 0;
+    color: white;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero-content h1 span {
+    color: var(--blue);
+}
+
+.hero-content h2 {
+    font-size: 28px;
+    color: var(--light-blue);
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-description {
+    color: #aaa;
+    font-size: 16px;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+
+/* Hero Buttons */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: bold;
+}
+
+.primary-btn {
+    background-color: var(--blue);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #0066cc;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(22, 139, 255, 0.4);
+}
+
+.secondary-btn {
+    border: 1px solid var(--blue);
+    color: var(--light-blue);
+}
+
+.secondary-btn:hover {
+    background-color: var(--blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+
+/* Code Editor Window */
+
+.code-window {
+    width: 450px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(22, 139, 255, 0.12);
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+.window-header {
+    background-color: #222238;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red {
+    background-color: #ff5f56;
+}
+
+.yellow {
+    background-color: #ffbd2e;
+}
+
+.green {
+    background-color: #27c93f;
+}
+
+.file-name {
+    margin-left: 15px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.code-content {
+    padding: 25px;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.indent {
+    padding-left: 20px;
+}
+
+.purple {
+    color: #c792ea;
+}
+
+.orange {
+    color: #ffcb8b;
+}
+
+.blue {
+    color: #82aaff;
+}
+
+.comment {
+    color: #6a9955;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   TODO 4: Skills Section
+========================================= */
+
+.skills-section,
+.projects-section,
+.contact-section {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-subtitle {
+    color: var(--light-blue);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 40px;
+    color: white;
+    margin: 10px 0;
+}
+
+.section-heading h2 span {
+    color: var(--blue);
+}
+
+.section-heading > p:last-child {
+    color: #999;
+}
+
+
+/* Skills Cards */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background-color: rgba(26, 26, 46, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 35px 20px;
+    text-align: center;
+    transition: var(--transition);
+    animation: fadeInUp 0.8s ease both;
+}
+
+.skill-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.skill-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.skill-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.skill-card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.skill-card:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.skill-card i {
+    font-size: 40px;
+    color: var(--light-blue);
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: #999;
+    font-size: 14px;
+}
+
+/* Skill Card Hover Effect */
+
+.skill-card:hover {
+    transform: scale(1.05);
+    border-color: var(--blue);
+    box-shadow: 0 0 25px rgba(22, 139, 255, 0.3);
+}
+
+
+/* =========================================
+   TODO 5: Projects Section
+========================================= */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: var(--transition);
+}
+
+/* Project Overlay */
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 20, 45, 0.92);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+.project-overlay h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.project-overlay p {
+    color: var(--light-blue);
+    margin-bottom: 20px;
+}
+
+.view-btn {
+    background-color: var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.view-btn:hover {
+    background-color: white;
+    color: var(--blue);
+}
+
+
+/* =========================================
+   TODO 6: Contact Section
+========================================= */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 130px;
+    padding: 25px 15px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-link i {
+    font-size: 30px;
+    color: var(--light-blue);
+}
+
+.social-link:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 0 20px rgba(22, 139, 255, 0.25);
+    color: white;
+}
+
+
+/* =========================================
+   Footer
+========================================= */
+
+.footer {
+    text-align: center;
+    padding: 30px 15px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    color: #999;
+    font-size: 14px;
+}
+
+.copyright {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CSS Animation
+========================================= */
+
+@keyframes fadeInUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .code-window {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .hero-content h2 {
+        font-size: 22px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-section,
+    .projects-section,
+    .contact-section {
+        padding: 70px 7%;
+    }
+
+}
