@@ -367,8 +367,12 @@ body::after {
     animation-delay: 0.5s;
 }
 
-.skill-card i {
-    font-size: 40px;
+/* Skill Text Icons */
+
+.skill-icon {
+    display: inline-block;
+    font-size: 28px;
+    font-weight: bold;
     color: var(--light-blue);
     margin-bottom: 15px;
 }
@@ -498,8 +502,11 @@ body::after {
     transition: var(--transition);
 }
 
-.social-link i {
+/* Social Text Icons */
+
+.social-icon {
     font-size: 30px;
+    font-weight: bold;
     color: var(--light-blue);
 }
 
